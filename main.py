@@ -62,9 +62,9 @@ async def main(page: ft.Page):
             ft.dropdown.Option(key="250", text="Structural Steel A36 (250 MPa)"),
             ft.dropdown.Option(key="276", text="Aluminum 6061-T6 (276 MPa)"),
             ft.dropdown.Option(key="215", text="Stainless Steel 304 (215 MPa)"),
-            ft.dropdown.Option(key="300 ", text="Wrought Iron(300 MPa)"),
+            ft.dropdown.Option(key="220 ", text="Wrought Iron(220 MPa)"),
             ft.dropdown.Option(key="200", text="Cast Iron (Gray Iron, Class 30)(200 MPa)"),
-            ft.dropdown.Option(key="470", text="High-Strength Steel (S355)(470 MPa)"),
+            ft.dropdown.Option(key="355", text="High-Strength Steel (S355)(355 MPa)"),
         ],
         value="250",
     )
@@ -114,7 +114,8 @@ async def main(page: ft.Page):
                 y_c = h_c / math.sin((angle_rad))
                 y_p = y_c + (I_xc /(y_c * area) )
                 y_p_str =f"{y_p:,.3f} m"
-            
+                material_status_str = ""
+                
             if support_area.value != "":
                 material_status_str = ""
                 cross_section_m2 = float(support_area.value) / 10000 
